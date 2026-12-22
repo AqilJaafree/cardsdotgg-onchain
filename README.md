@@ -545,7 +545,7 @@ A one-shot keeper (`keeper/`) reads NEAR mainnet and writes `shared/rate-sources
 | Types | `cd app && pnpm typecheck` | The whole app |
 | Solana, program | `cd solana && cargo test -p duel` | 23 tests: rules, ratings, packs, season and vault math, and 270 recorded games that must match the app's engine |
 | Solana, both ledgers | `cd solana && cargo +stable test --manifest-path tests-rollup/Cargo.toml` | 30 tests: full matches, White Flare, yield decks, and match bets (win, draw, cancel, missed seat). First build the program and fetch Metaplex Core, as in [ARCHITECTURE.md](solana/ARCHITECTURE.md#commands) |
-| Solana, client | `cd app && pnpm test:rollup-client` | 10 tests: the app's instructions and accounts match the program's IDL, bets, and Meteora readings |
+| Solana, client | `cd app && pnpm test:rollup-client` | 11 tests: the app's instructions and accounts match the program's IDL, bets, and Meteora readings |
 | Live, Solana | `cd app && pnpm e2e:rollup` | A real match on devnet, with timings |
 | Live, duel | `cd keeper && pnpm e2e:duel` | A full duel on testnet signed only by session keys, and the key refused for other methods |
 | Live, packs | `cd keeper && pnpm e2e:packs` | Earns a free Pack Ticket, opens a trial pack with it, checks the unlock, and that unowned cards are refused |

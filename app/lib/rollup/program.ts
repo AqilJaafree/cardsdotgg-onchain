@@ -180,6 +180,8 @@ export type RollupDuel = {
 
 export function decodeDuel(data: Uint8Array): RollupDuel {
   if (!isAccount(data, "Duel")) throw new Error("not a duel account");
+  // Left over from before an upgrade: the program cannot read it either, so it must not be resumed.
+  if (data.length !== DUEL_SIZE) throw new Error("That match was opened before the game was updated. Start a new one.");
   const r = new Reader(data);
   const status = r.u8(), pending = r.u8() !== 0;
   r.u32(); // nonce

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, type Transaction } from "@solana/web3.js";
 import { RollupMatch, baseStatus, nearestRegions, openLobbies, sendBase, waitForRollup, type Lobby } from "./match";
-import { ORACLE_SECS, RETRY_SECS, Status, cancelDuel, claimTimeout, decodeDuel, duelAddress, explain, finishDuel, forfeit, guestBet, joinDuel, openDuel, ping, playTurn, playerAddress, retryRoll, settleDuel, type RollupDuel } from "./program";
+import { DUEL_SIZE, ORACLE_SECS, RETRY_SECS, Status, cancelDuel, claimTimeout, decodeDuel, duelAddress, explain, finishDuel, forfeit, guestBet, joinDuel, openDuel, ping, playTurn, playerAddress, retryRoll, settleDuel, type RollupDuel } from "./program";
 import { betOnRollup, deckToBet, loadCoins, unlock } from "./bets";
 import type { Move } from "@/lib/game/duel";
 
@@ -193,6 +193,7 @@ async function unsettled(base: Connection, me: PublicKey) {
     return;
   }
   const info = await base.getAccountInfo(duel, "confirmed");
-  const d = info && decodeDuel(info.data);
-  return d && over(d) ? settleDuel(duel, d) : undefined;
+  if (info?.data.length !== DUEL_SIZE) return; // from before an upgrade: nothing can settle it
+  const d = decodeDuel(info.data);
+  return over(d) ? settleDuel(duel, d) : undefined;
 }

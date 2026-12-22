@@ -130,6 +130,13 @@ test("opening a match, with a leftover settlement or a bet, fits one transaction
   assert.ok(sizes.every((n) => n <= 1232), String(sizes));
 });
 
+test("a match from before an upgrade is refused instead of being resumed", () => {
+  const duel = (size: number) => { const d = Buffer.alloc(size); d.set(p.DISCRIMINATORS.Duel); return d; };
+  assert.throws(() => p.decodeDuel(duel(1494)), /before the game was updated/);
+  const d = p.decodeDuel(duel(p.DUEL_SIZE));
+  assert.deepEqual([d.status, d.bet, d.hostStake], [0, false, 0n]);
+});
+
 test("errors read as plain sentences", () => {
   assert.match(p.explain(new Error("custom program error: 0x1771")), /your turn/);
   assert.match(p.explain(new Error('{"InstructionError":[0,{"Custom":6013}]}')), /Energy/);
